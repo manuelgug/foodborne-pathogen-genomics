@@ -1,0 +1,6 @@
+accession	label	role
+GCF_000006945.2	Salmonella enterica Typhimurium LT2	species_ref
+GCF_000195995.1	Salmonella enterica Typhi CT18	species_ref
+GCF_000252995.1	Salmonella bongori NCTC 12419	outgroup
+GCF_000005845.2	Escherichia coli K-12 MG1655	outgroup
+GCF_000018045.1	Citrobacter koseri ATCC BAA-895	outgroup

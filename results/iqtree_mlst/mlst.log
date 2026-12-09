@@ -1,0 +1,163 @@
+IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    2b7e9cff1b73 (AVX2, FMA3, 62 GB RAM)
+Command: iqtree3 -s mlst_concat.aln -m MFP -fast --alrt 1000 -T 12 --seed 42 --prefix mlst -redo
+Seed:    42 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Wed Dec  9 15:00:03 2026
+Kernel:  AVX+FMA - 12 threads (16 CPU cores detected)
+
+Reading alignment file mlst_concat.aln ... Fasta format detected
+Reading fasta file: done in 0.00377798 secs using 96.96% CPU
+Alignment most likely contains DNA/RNA sequences
+Constructing alignment: done in 0.00557804 secs using 1115% CPU
+Alignment has 140 sequences with 3336 columns, 227 distinct patterns
+186 parsimony-informative, 70 singleton sites, 3080 constant sites
+Analyzing sequences: done in 2.31266e-05 secs using 216.2% CPU
+Checking for duplicate sequences: done in 0.000246048 secs using 1208% CPU
+Identifying sites to remove: done in 0.00183916 secs using 1198% CPU
+NOTE: 48 identical sequences (see below) will be ignored for subsequent analysis
+Alignment was printed to mlst.uniqueseq.phy
+
+For your convenience alignment with unique sequences printed to mlst.uniqueseq.phy
+
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.01 seconds
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+Perform fast likelihood tree search using GTR+I+G model...
+Estimate model parameters (epsilon = 5.00)
+Perform nearest neighbor interchange...
+Estimate model parameters (epsilon = 1.00)
+1. Initial log-likelihood: -9879.03
+2. Current log-likelihood: -9875.74
+3. Current log-likelihood: -9873.71
+4. Current log-likelihood: -9872.33
+Optimal log-likelihood: -9871.29
+Rate parameters:  A-C: 0.51172  A-G: 4.08164  A-T: 0.87446  C-G: 0.35895  C-T: 7.55862  G-T: 1.00000
+Base frequencies:  A: 0.203  C: 0.280  G: 0.310  T: 0.206
+Proportion of invariable sites: 0.850
+Gamma shape alpha: 0.308
+Parameters optimization took 4 rounds (0.045 sec)
+Time for fast ML tree search: 0.308 seconds
+
+NOTE: ModelFinder requires 6 MB RAM!
+ModelFinder will test up to 968 DNA models (sample size: 3336 epsilon: 0.100) ...
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+Akaike Information Criterion:           TIM3+F+I+G4
+Corrected Akaike Information Criterion: TIM3+F+I+G4
+Bayesian Information Criterion:         TIM3+F+I+G4
+Best-fit model: TIM3+F+I+G4 chosen according to BIC
+
+All model information printed to mlst.model.gz
+CPU time for ModelFinder: 31.285 seconds (0h:0m:31s)
+Wall-clock time for ModelFinder: 2.651 seconds (0h:0m:2s)
+
+NOTE: 2 MB RAM (0 GB) is required!
+WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+Estimate model parameters (epsilon = 0.500)
+1. Initial log-likelihood: -9871.105
+Optimal log-likelihood: -9870.992
+Rate parameters:  A-C: 0.43613  A-G: 4.33711  A-T: 1.00000  C-G: 0.43613  C-T: 7.85274  G-T: 1.00000
+Base frequencies:  A: 0.203  C: 0.280  G: 0.310  T: 0.206
+Proportion of invariable sites: 0.872
+Gamma shape alpha: 0.387
+Parameters optimization took 1 rounds (0.010 sec)
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.00651097 secs using 1193% CPU
+Computing ML distances took 0.006609 sec (of wall-clock time) 0.078599 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 9.5129e-05 secs using 1621% CPU
+Constructing RapidNJ tree: done in 0.00396681 secs using 1224% CPU
+Computing RapidNJ tree took 0.004162 sec (of wall-clock time) 0.055031 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -9899.654
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+
+Do NNI search on 2 best initial trees
+Estimate model parameters (epsilon = 0.500)
+BETTER TREE FOUND at iteration 1: -9864.676
+Estimate model parameters (epsilon = 0.500)
+BETTER TREE FOUND at iteration 2: -9832.902
+Finish initializing candidate tree set (4)
+Current best tree score: -9832.902 / CPU time: 0.167
+Number of iterations: 2
+TREE SEARCH COMPLETED AFTER 2 ITERATIONS / Time: 0h:0m:2s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.050)
+1. Initial log-likelihood: -9832.902
+2. Current log-likelihood: -9832.833
+Optimal log-likelihood: -9832.784
+Rate parameters:  A-C: 0.43364  A-G: 4.59365  A-T: 1.00000  C-G: 0.43364  C-T: 8.32091  G-T: 1.00000
+Base frequencies:  A: 0.203  C: 0.280  G: 0.310  T: 0.206
+Proportion of invariable sites: 0.875
+Gamma shape alpha: 0.408
+Parameters optimization took 2 rounds (0.017 sec)
+BEST SCORE FOUND : -9832.784
+
+Testing tree branches by SH-like aLRT with 1000 replicates...
+Alternative NNI shows better log-likelihood -9832.760 > -9832.784
+0.137 sec.
+Total tree length: 0.468
+
+Total number of iterations: 2
+CPU time used for tree search: 2.165 sec (0h:0m:2s)
+Wall-clock time used for tree search: 0.168 sec (0h:0m:0s)
+Total CPU time used: 36.088 sec (0h:0m:36s)
+Total wall-clock time used: 3.039 sec (0h:0m:3s)
+
+Analysis results written to: 
+  IQ-TREE report:                mlst.iqtree
+  Maximum-likelihood tree:       mlst.treefile
+  Likelihood distances:          mlst.mldist
+  Screen log file:               mlst.log
+
+Date and Time: Wed Dec  9 15:00:06 2026

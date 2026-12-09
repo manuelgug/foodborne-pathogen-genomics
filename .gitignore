@@ -1,0 +1,17 @@
+work/
+.nextflow*
+cache/
+databases/
+results_test/
+__pycache__/
+*.pyc
+results/pipeline_info/
+nf_run*.log
+work_test/
+nf_test.log
+# large / regenerable outputs (kept locally, not versioned)
+results/bakta/*.gff3
+results/bakta/*.tsv
+results/snippy_core/core.tab
+results/snippy_core/core.aln
+results/mlst_scheme/

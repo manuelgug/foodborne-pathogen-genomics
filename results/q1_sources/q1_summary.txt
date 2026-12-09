@@ -1,0 +1,25 @@
+n = 140 isolates; smallest source n = 22; cgMLST clusters at <= 10 alleles
+        source  n  types  simpson  mean_within_snp  p_less_diverse  p_more_diverse
+human_clinical 23     13    0.897        29347.095           0.005           0.996
+       poultry 24     13    0.931        31921.772           0.180           0.821
+        cattle 23     11    0.866        30397.470           0.026           0.975
+         swine 23     11    0.885        26806.261           0.001           1.000
+          food 22     19    0.974        34466.485           0.904           0.097
+ environmental 25     17    0.960        33732.903           0.723           0.278
+overall mean pairwise core-SNP distance: 33004
+
+19 isolate pairs within <= 10 cgMLST alleles; 5 cross-source
+    serovar      source_a       source_b  pairs
+Enteritidis          food human_clinical      1
+    Newport environmental human_clinical      1
+     Ouakam          food        poultry      3
+
+nearest-neighbour source (rows: isolate source):
+nn_source       human_clinical  poultry  cattle  swine  food  environmental
+source                                                                     
+human_clinical               6        4       1      2     4              6
+poultry                      3       13       2      3     2              1
+cattle                       1        0      15      2     2              3
+swine                        3        3       0     14     3              0
+food                         2        1       5      4     6              4
+environmental                5        3       3      2     5              7

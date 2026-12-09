@@ -1,0 +1,16 @@
+name: fpg-analysis
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - ncbi-datasets-cli=18.*
+  - pandas=2.2
+  - numpy=1.26
+  - scipy=1.14
+  - scikit-learn=1.5
+  - matplotlib=3.9
+  - seaborn=0.13
+  - biopython=1.84
+  - unzip
+  - procps-ng
