@@ -13,6 +13,24 @@ environment, poultry, cattle and swine**.
 
 ![workflow](docs/img/metro_map.png)
 
+## The problem
+
+Non-typhoidal *Salmonella enterica* is one of the leading causes of bacterial food-borne illness, and most human
+infections trace back to animal reservoirs (poultry, cattle, swine) through food or the environment. A surveillance
+laboratory needs three things from each isolate: a **type** that can link a human case to a food, animal or
+environmental isolate (outbreak detection and source attribution), a **serovar** for reporting, and the **AMR
+determinants** it carries. Whole-genome sequencing gives all three from one assay, and reference laboratories are
+replacing PFGE and slide agglutination with genome-based typing and *in-silico* serotyping.
+
+The resolution of the typing method decides what it can detect. The 7-locus Achtman MLST scheme assigns sequence
+types (STs) that follow lineages and largely replace serotyping, but seven housekeeping loci cannot separate an
+outbreak from unrelated isolates of the same lineage. cgMLST compares thousands of loci and resolves isolates a few
+alleles apart, at the cost of schema management and nomenclature. The three questions below test this on a
+source-balanced sample: **Q1** how diverse and how host-structured each source is, and whether close cross-source
+links appear; **Q2** how much cgMLST-level diversity 7-locus MLST hides, i.e. whether an ST can stand in for an
+outbreak cluster; **Q3** whether AMR follows clonal lineages or isolation sources, which decides whether resistance
+surveillance should track clones or settings.
+
 ## Results at a glance
 
 **150 isolates** (25 per source, 2020–2024, 14 countries) → **140 pass QC** → 53 serovars, 66 STs, 3,165-locus
@@ -86,6 +104,39 @@ Key tables: [`isolate_summary.tsv`](results/collate/isolate_summary.tsv) (one ro
 [`cgMLST.tsv`](results/chewbbaca/cgmlst/cgMLST.tsv), and `q*_summary.txt` plus statistics tables in
 `results/q1_sources`, `results/q2_typing` and `results/q3_amr`.
 
+## R&D conclusion
+
+Across 140 QC-passed genomes from six sources, 7-locus MLST and cgMLST are nested but differ widely in resolution.
+MLST assigned 66 STs; cgMLST at ≤ 10 alleles split the same isolates into 127 clusters (Simpson's diversity 0.998
+vs 0.978 for ST), and isolates sharing an ST were up to 569 alleles apart (ST19 Typhimurium; median 262 within ST11
+Enteritidis). Every ≤ 10-allele cluster sat inside a single ST (adjusted Wallace 1.00), but the ST predicted the
+cluster only 9 % better than chance (0.09). cgMLST distances tracked core-SNP distances (Spearman ρ = 0.92). Even in
+this random sample, cgMLST flagged 5 cross-source pairs ≤ 10 alleles apart (Ouakam food–poultry, Enteritidis
+food–human, Newport environment–human), the kind of link an ST match alone cannot separate from same-ST isolates
+hundreds of alleles apart. For AMR, 50 % of isolates carried ≥ 1 acquired determinant and 27 % were MDR. ST explained
+R² = 0.57 of AMR-profile variation against 0.08 for isolation source, with 25 determinant–ST associations at
+FDR < 5 % and *mcr-9.1* in two swine isolates. Genotypic calls agreed with NCBI Pathogen Detection for 94.3 % of
+isolates, and SISTR serovars with NCBI's for 99.3 %.
+
+For routine use we recommend **cgMLST as the cluster-detection layer** (≤ 10 alleles as a screening threshold,
+with core-SNP analysis of candidate clusters), with **ST and SISTR serovar reported as lineage context, not as
+evidence of a link**. Before production, the study-specific schema should be replaced by a public,
+nomenclature-stable one (e.g. EnteroBase), the CheckM2 contamination cutoff should be set on lab data (the 5 %
+cutoff removed 10 complete single-species assemblies), and AMR genotypes should be reported as predictions until
+concordance with phenotypic AST is shown. Because lineage explains AMR far better than source, resistance trends are
+best summarised per ST/cgMLST cluster, not only per source.
+
+## Validation plan
+
+| Stage | What | Acceptance criterion (proposed) |
+|---|---|---|
+| 1 · Accuracy | ≥ 20 characterised reference strains (culture collection or proficiency-test isolates) with known serovar, ST and cgMLST profile, covering the main serovars here (Enteritidis, Typhimurium incl. monophasic 4,[5],12:i:-, Dublin, Kentucky, Newport, Infantis). Typed with the public cgMLST schema intended for routine use | ST and serovar 100 % concordant; ≥ 99 % allele-call concordance with the reference cgMLST profile |
+| 2 · Repeatability / reproducibility | Same isolates re-extracted and re-sequenced in ≥ 3 runs, ≥ 2 operators (and 2 instruments if available); same reads re-run through the pipeline | ≤ 2 allele differences between replicate sequencings; identical ST, serovar and AMR profile; identical outputs on pipeline re-runs |
+| 3 · Depth & quality limits | Reads from ≥ 5 high-depth isolates downsampled (e.g. 10–100×), assembled and typed. Needs a read-QC/assembly front end; this pipeline starts from assemblies | Minimum coverage = lowest depth with ≥ 95 % of cgMLST loci called and ≤ 2 allele differences from the full-depth profile; QC thresholds (contigs, N50, contamination) set from the same data |
+| 4 · Serotyping | ≥ 100 routine isolates serotyped by slide agglutination (White–Kauffmann–Le Minor) and by SISTR | ≥ 95 % concordance; every discordance re-tested |
+| 5 · AMR | The same isolates tested by broth microdilution MIC or disk diffusion, interpreted against EUCAST/CLSI breakpoints or ECOFFs | ≥ 95 % genotype–phenotype concordance per antimicrobial class; phenotypically resistant isolates without a determinant reviewed individually |
+| 6 · Cluster threshold | Retrospective panel of epidemiologically confirmed outbreak isolates plus unrelated isolates of the same STs (different years/countries) | Chosen threshold (start ≤ 10 alleles) groups ≥ 95 % of confirmed outbreak isolates and separates ≥ 95 % of unrelated same-ST isolates |
+| 7 · Feedback | Discordant isolates (serovar, AMR, cluster) re-sequenced or re-tested; confirmed cases added to a regression panel that is re-run after every tool or database update | No unexplained change on the regression panel; thresholds and databases updated with a documented reason |
 
 ## Quick start
 
@@ -141,6 +192,19 @@ Isolates that match more than one source, or none, are dropped.
 | Phylogeny | Core-SNP ML tree (GTR+F+ASC+G4) and MLST tree from MAFFT-aligned concatenated alleles (ModelFinder); fast ML search, 1,000 SH-aLRT replicates, midpoint-rooted | IQ-TREE 3.1.4, MAFFT 7.525 |
 | Statistics | Simpson's diversity (95 % CI), rarefied richness, permutation tests, adjusted Wallace, Robinson–Foulds, PERMANOVA, Fisher exact (BH-FDR) | Python (numpy/scipy/pandas) |
 
+## Software versions
+
+Pinned in [`nextflow.config`](nextflow.config) (BioContainers tags and matching conda specs) and
+[`envs/analysis.yml`](envs/analysis.yml) (analysis image built by the [`Dockerfile`](Dockerfile)): Nextflow ≥ 25.04,
+QUAST 5.3.0, CheckM2 1.1.0, fastANI 1.34, Bakta 1.12.2, AMRFinderPlus 4.2.7, mlst 2.35.0, SISTR (sistr_cmd) 1.1.3,
+chewBBACA 3.5.4, Snippy 4.6.0, snp-dists 0.8.2, MAFFT 7.525, IQ-TREE 3.1.4, NCBI Datasets CLI 18, Python 3.11,
+pandas 2.2, numpy 1.26, scipy 1.14, scikit-learn 1.5, matplotlib 3.9, seaborn 0.13, Biopython 1.84.
+
+Databases behind the results in this repository: AMRFinderPlus database 2026-10-29.1, Bakta light database v6.0
+(2025-02-24), CheckM2 database (uniref100.KO.1), Pathogen Detection metadata `PDG000000002.4331`. Databases are
+downloaded on the first run and cached in `./databases`, so a fresh clone gets the current releases; record their
+versions with each run.
+
 ## Repository layout
 
 ```
@@ -169,6 +233,41 @@ docs/                       metro map (and the script that draws it)
   Pathogen Detection) would be needed to validate resistance calls, and plasmid context (e.g. MOB-suite) was not
   resolved.
 
+## References
+
+* Achtman M. et al. (2012) Multilocus sequence typing as a replacement for serotyping in *Salmonella enterica*.
+  *PLoS Pathog* 8:e1002776.
+* Zhou Z. et al. (2020) The EnteroBase user's guide, with case studies on *Salmonella* transmissions, *Yersinia
+  pestis* phylogeny, and *Escherichia* core genomic diversity. *Genome Res* 30:138–152.
+* Di Tommaso P. et al. (2017) Nextflow enables reproducible computational workflows. *Nat Biotechnol* 35:316–319.
+* Gurevich A. et al. (2013) QUAST: quality assessment tool for genome assemblies. *Bioinformatics* 29:1072–1075.
+* Chklovski A. et al. (2023) CheckM2: a rapid, scalable and accurate tool for assessing microbial genome quality
+  using machine learning. *Nat Methods* 20:1203–1212.
+* Jain C. et al. (2018) High throughput ANI analysis of 90K prokaryotic genomes reveals clear species boundaries.
+  *Nat Commun* 9:5114.
+* Schwengers O. et al. (2021) Bakta: rapid and standardized annotation of bacterial genomes via alignment-free
+  sequence identification. *Microb Genom* 7:000685.
+* Feldgarden M. et al. (2021) AMRFinderPlus and the Reference Gene Catalog facilitate examination of the genomic
+  links among antimicrobial resistance, stress response, and virulence. *Sci Rep* 11:12728.
+* Yoshida C.E. et al. (2016) The *Salmonella* In Silico Typing Resource (SISTR): an open web-accessible tool for
+  rapidly typing and subtyping draft *Salmonella* genome assemblies. *PLoS One* 11:e0147101.
+* Jolley K.A., Bray J.E., Maiden M.C.J. (2018) Open-access bacterial population genomics: BIGSdb software, the
+  PubMLST.org website and their applications. *Wellcome Open Res* 3:124.
+* Silva M. et al. (2018) chewBBACA: a complete suite for gene-by-gene schema creation and strain identification.
+  *Microb Genom* 4:e000166.
+* Katoh K., Standley D.M. (2013) MAFFT multiple sequence alignment software version 7: improvements in performance
+  and usability. *Mol Biol Evol* 30:772–780.
+* Minh B.Q. et al. (2020) IQ-TREE 2: new models and efficient methods for phylogenetic inference in the genomic era.
+  *Mol Biol Evol* 37:1530–1534.
+* Kalyaanamoorthy S. et al. (2017) ModelFinder: fast model selection for accurate phylogenetic estimates. *Nat
+  Methods* 14:587–589.
+* Hunter P.R., Gaston M.A. (1988) Numerical index of the discriminatory ability of typing systems: an application
+  of Simpson's index of diversity. *J Clin Microbiol* 26:2465–2466.
+* Severiano A. et al. (2011) Adjusted Wallace coefficient as a measure of congruence between typing methods. *J Clin
+  Microbiol* 49:3997–4000.
+* Anderson M.J. (2001) A new method for non-parametric multivariate analysis of variance. *Austral Ecol* 26:32–46.
+* Seemann T. mlst (https://github.com/tseemann/mlst), Snippy (https://github.com/tseemann/snippy), snp-dists
+  (https://github.com/tseemann/snp-dists).
 
 ## License
 
