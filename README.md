@@ -1,5 +1,6 @@
 # foodborne-pathogen-genomics
 
+[![CI](https://github.com/manuelgug/foodborne-pathogen-genomics/actions/workflows/ci.yml/badge.svg)](https://github.com/manuelgug/foodborne-pathogen-genomics/actions/workflows/ci.yml)
 ![Nextflow](https://img.shields.io/badge/nextflow-%E2%89%A525.04-23aa62)
 ![Containers](https://img.shields.io/badge/containers-BioContainers%20(pinned)-1d63ed)
 ![License](https://img.shields.io/badge/license-MIT-blue)
