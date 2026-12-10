@@ -12,6 +12,7 @@ profiling. It then answers three biological questions about isolates from **huma
 environment, poultry, cattle and swine**.
 
 ![workflow](docs/img/metro_map.png)
+*How to read it: left to right, coloured lines are data streams and white stations are pipeline steps (tool or key setting underneath). Tall stations are where streams merge or split; grey and green boxes are input and output files.*
 
 ## The problem
 
